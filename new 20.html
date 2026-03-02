@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donut Disturb | Premium Boutique</title>
+    <style>
+        :root {
+            --primary: #ff477e;
+            --secondary: #ff8fab;
+            --accent: #ffd166;
+            --drink: #48cae4;
+            --dark: #2d3436;
+            --glass: rgba(255, 255, 255, 0.9);
+            --gradient: linear-gradient(135deg, #ff477e 0%, #ff8fab 100%);
+            --shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            background: #fffcfd; 
+            color: var(--dark); 
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal { animation: fadeInUp 0.8s ease forwards; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 15px 40px;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .nav-logo { font-family: 'Fredoka'; font-size: 1.5rem; color: var(--primary); text-decoration: none; font-weight: 700; }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 25px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- Background Decoration --- */
+        .bg-decoration { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        .sprinkle { position: absolute; width: 12px; height: 4px; border-radius: 5px; animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            padding: 100px 20px;
+        }
+
+        .floating-donut {
+            position: absolute;
+            font-size: 5rem;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+            animation: float-around 6s ease-in-out infinite;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        @keyframes float-around {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        .hero-content { position: relative; z-index: 10; max-width: 800px; }
+        .hero-content img { width: 100%; max-width: 500px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2)); margin-bottom: 30px; }
+        
+        .hero-section p {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            margin-bottom: 40px;
+            font-weight: 500;
+            color: #ffe0e9;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 22px 50px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 800;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+        }
+        .cta-button:hover { transform: scale(1.1) rotate(-2deg); background: #fff; }
+
+        .wave-container { position: absolute; bottom: -2px; left: 0; width: 100%; line-height: 0; }
+        .wave-container svg { height: 100px; width: 100%; fill: #fffcfd; }
+
+        /* --- MENU SECTION --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title { font-family: 'Fredoka'; font-size: 3.5rem; color: var(--primary); margin-bottom: 10px; }
+        
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .item-card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 40px; 
+            border: 1px solid #f0f0f0;
+            transition: 0.4s ease;
+            text-align: center;
+        }
+        .item-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--secondary); }
+        
+        .item-card img { 
+            width: 100%; 
+            height: 250px; 
+            object-fit: cover; 
+            border-radius: 30px; 
+            margin-bottom: 20px;
+            background: #f9f9f9;
+        }
+
+        .price-tag { font-family: 'Fredoka'; font-size: 1.8rem; color: var(--primary); margin-bottom: 15px; }
+        .qty-controls { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px; }
+        
+        .qty-input { 
+            width: 60px; border: 2px solid #eee; border-radius: 12px; 
+            padding: 8px; text-align: center; font-weight: 700; font-size: 1.1rem;
+        }
+
+        .add-btn {
+            width: 100%; padding: 18px; border-radius: 20px; border: none;
+            color: white; font-weight: 700; cursor: pointer; transition: 0.3s;
+            font-family: 'Quicksand';
+        }
+        .btn-donut { background: var(--primary); }
+        .btn-drink { background: var(--drink); }
+        .add-btn:hover { opacity: 0.9; transform: scale(0.98); }
+
+        /* --- CHECKOUT AREA --- */
+        .checkout-grid { display: grid; grid-template-columns: 1fr 400px; gap: 40px; margin-top: 60px; align-items: start; }
+        @media (max-width: 900px) { .checkout-grid { grid-template-columns: 1fr; } }
+
+        .panel { 
+            background: white; padding: 40px; border-radius: 40px; 
+            box-shadow: var(--shadow); border: 1px solid #f0f0f0;
+        }
+
+        .method-card {
+            display: flex; align-items: center; padding: 15px 20px;
+            border: 2px solid #f7f7f7; border-radius: 20px; margin-bottom: 12px;
+            cursor: pointer; transition: 0.2s; font-weight: 600;
+        }
+        .method-card input { margin-right: 15px; accent-color: var(--primary); }
+        .method-card:hover { border-color: var(--secondary); background: #fffcfd; }
+
+        /* Cart Items UI */
+        .cart-item {
+            display: flex; align-items: center; gap: 15px;
+            padding: 15px 0; border-bottom: 1px solid #f1f1f1;
+        }
+        .cart-item-img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info b { font-size: 0.9rem; }
+        .remove-item { color: #ff477e; cursor: pointer; font-size: 0.8rem; font-weight: 700; border: none; background: none; }
+
+        .grand-total { font-family: 'Fredoka'; font-size: 2.8rem; color: var(--primary); margin-top: 10px; }
+        
+        #checkout-btn {
+            width: 100%; padding: 22px; border-radius: 25px; border: none;
+            background: #00b894; color: white; font-size: 1.4rem; font-weight: 800;
+            cursor: pointer; margin-top: 30px; transition: 0.3s;
+        }
+        #checkout-btn:disabled { background: #dfe6e9; cursor: not-allowed; }
+
+        #toast { 
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); 
+            background: var(--dark); color: white; padding: 15px 35px; border-radius: 50px; 
+            display: none; z-index: 2000; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+    /* Customer Details Form Styling */
+        /* Better Form Styling */
+.customer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-left: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #f0f0f0;
+    border-radius: 15px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary);
+    background: #fffcfd;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-logo">DONUT DISTURB</a>
+        <div class="nav-links">
+            <a href="#menu-start">Menu</a>
+            <a href="#checkout-section">Order Now</a>
+        </div>
+    </nav>
+
+    <div class="bg-decoration" id="bg-decoration"></div>
+
+   <section class="hero-section">
+        <div class="floating-donut" style="top: 15%; left: 10%; animation-delay: 0s;">🍩</div>
+        <div class="floating-donut" style="top: 60%; right: 15%; animation-delay: 2s; font-size: 3rem;">🍹</div>
+
+        <div class="hero-content">
+		
+            <img src="C:\Users\Mark_Jeferson\Downloads\donut_disturb_logo_2.png" alt="donut_disturb_logo_2">
+            <p>Where every bite is a dream. Hand-crafted, artisanal donuts paired with premium fruit-infused teas.</p>
+            <a href="#menu-start" class="cta-button">View Menu 🍩</a>
+            </div>
+
+            <div class="wave-container">
+            <svg viewBox="0 0 1440 320"><path d="M0,192L48,197.3C96,203,192,213,288,192C384,171,480,117,576,112C672,107,768,149,864,165.3C960,181,1056,171,1152,144C1248,117,1344,75,1392,53.3L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+        </div>
+    </section>
+
+   <div class="container" id="menu-start">
+        
+        <div class="section-header reveal">
+            <h2 class="section-title">The Donut Collection</h2>
+            <p>Freshly glazed, infinitely delicious.</p>
+        </div>
+        <div class="items-grid reveal" id="donuts-grid"></div>
+
+        <div class="section-header reveal" style="margin-top: 100px;">
+            <h2 class="section-title" style="color: var(--drink)">Refreshment Lab</h2>
+            <p>Artisanal fruit infusions to cleanse the palate.</p>
+        </div>
+        <div class="items-grid reveal" id="teas-grid"></div>
+
+        <div id="checkout-section" class="checkout-grid reveal">
+            <div class="panel">
+                <h3 style="margin-bottom: 25px; font-family: 'Fredoka';">Order Logistics</h3>
+                <div id="method-options">
+                    <label class="method-card"><input type="radio" name="orderType" value="In-Store Pickup" checked> 🏠 In-Store Pickup</label>
+                    <label class="method-card"><input type="radio" name="orderType" value="Curbside"> 🚗 DriveTru Pickup</label>
+                    <label class="method-card"><input type="radio" name="orderType" value="Delivery"> 🛵 Delivery </label>
+                </div>
+
+                <h3 style="margin: 35px 0 25px; font-family: 'Fredoka';">Payment Method</h3>
+                <div id="payment-options">
+                    <label class="method-card"><input type="radio" name="payType" value="Online Payment" checked> 📱 G-Cash / Maya</label>
+                    <label class="method-card"><input type="radio" name="payType" value="Cash"> 💵 Cash </label>
+                </div>
+            
+			<h3 style="margin: 35px 0 20px; font-family: 'Fredoka';">Customer Details</h3>
+<div class="customer-form">
+    <div class="form-group">
+        <label for="fname">Full Name</label>
+        <input type="text" id="fname" placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+        <label for="phone">Contact Number</label>
+        <input type="tel" id="phone" placeholder="Contact Number">
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Email Address">
+    </div>
+
+    <div class="form-group">
+        <label for="address">Delivery Address</label>
+        <input type="text" id="address" placeholder="Delivery Address">
+    </div>
+</div>
+			
+
+            <div class="panel">
+                <h3 style="margin-bottom: 25px; font-family: 'Fredoka';">Your Box (<span id="cart-count">0</span>)</h3>
+                <div id="cart-items">
+                    </div>
+                
+                <div style="margin-top: 30px; border-top: 2px dashed #eee; padding-top: 20px;">
+                    <p style="text-align: right; color: #888; font-weight: 600; font-size: 0.8rem;">GRAND TOTAL</p>
+                    <p class="grand-total" style="text-align: right;">₱<span id="total-cost">0.00</span></p>
+                </div>
+
+                <button id="checkout-btn" disabled>Confirm Order ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Added to your box! 🍩</div>
+
+    <script>
+         // ... (Keep your existing script for menuItems, loadItems, addToCart, etc.)
+        // Ensure createSprinkles() is called
+        window.onload = () => {
+            const container = document.getElementById('bg-decoration');
+            const colors = ['#ff477e', '#ff8fab', '#ffd166', '#48cae4', '#ffffff'];
+            for (let i = 0; i < 70; i++) {
+                const sprinkle = document.createElement('div');
+                sprinkle.className = 'sprinkle';
+                sprinkle.style.left = Math.random() * 100 + 'vw';
+                sprinkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                sprinkle.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                sprinkle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(sprinkle);
+            }
+            loadItems();
+        };
+
+        const menuItems = {
+            donuts: [
+                { id: 'd1', name: "Kinder", price: 95, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Kinder DONUT.jpg" },
+                { id: 'd2', name: "Simpson", price: 80, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Simpson.jpg" },
+                { id: 'd3', name: "Caramel", price: 95, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Caramel.jpg" },
+                { id: 'd4', name: "Spéculos", price: 110, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Spéculos (2).jpg" },
+                { id: 'd5', name: "Pistache", price: 130, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Pistache.jpg" },
+                { id: 'd6', name: "Rose", price: 75, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Rose.jpg" },
+                { id: 'd7', name: "Glacé", price: 50, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Glacé.jpg" },
+                { id: 'd8', name: "Citron Meringuée", price: 110, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Citron Meringuée.jpg" },
+                { id: 'd9', name: "Oreo", price: 90, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/Oreo.jpg" }
+            ],
+            teas: [
+                { id: 't1', name: "Lemon Fruit Tea", price: 75, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/LEMON.jpg" },
+                { id: 't2', name: "Lychee Fruit Tea", price: 75, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/LYCHEE (2).jpg" },
+                { id: 't3', name: "Blueberry Fruit Tea", price: 75, stock: 100, img: "C:/Users/Mark_Jeferson/Downloads/BLUEBERRY (2).jpg" }
+            ]
+        };
+
+        let cart = [];
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg; t.style.display = "block";
+            setTimeout(() => { t.style.display = "none"; }, 2500);
+        }
+
+        function loadItems() {
+            const donutGrid = document.getElementById('donuts-grid');
+            donutGrid.innerHTML = menuItems.donuts.map(item => `
+                <div class="item-card">
+                    <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/350x240?text=Donut'">
+                    <h3 style="font-family:'Fredoka'; font-size:1.8rem;">${item.name}</h3>
+                    <p class="price-tag">₱${item.price.toFixed(2)}</p>
+                    <p style="color:#aaa; font-size:0.9rem; margin-bottom:20px;">Stock: <span id="stock-${item.id}">${item.stock}</span></p>
+                    <input type="number" class="qty-input" id="qty-${item.id}" min="0" max="${item.stock}" value="0">
+                    <button class="add-btn btn-donut" onclick="addToCart('donuts', '${item.id}')">Add to Cart</button>
+                </div>
+            `).join('');
+
+            const teaGrid = document.getElementById('teas-grid');
+            teaGrid.innerHTML = menuItems.teas.map(item => `
+                <div class="item-card">
+                    <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/350x240?text=Fruit+Tea'">
+                    <h3 style="font-family:'Fredoka'; font-size:1.8rem;">${item.name}</h3>
+                    <p class="price-tag price-drink">₱${item.price.toFixed(2)}</p>
+                    <p style="color:#aaa; font-size:0.9rem; margin-bottom:20px;">Stock: <span id="stock-${item.id}">${item.stock}</span></p>
+                    <input type="number" class="qty-input" id="qty-${item.id}" min="0" max="${item.stock}" value="0">
+                    <button class="add-btn btn-drink" onclick="addToCart('teas', '${item.id}')">Add to Cart</button>
+                </div>
+            `).join('');
+         }
+
+        function addToCart(type, itemId) {
+            const item = menuItems[type].find(i => i.id === itemId);
+            const qtyInput = document.getElementById(`qty-${itemId}`);
+            const qty = parseInt(qtyInput.value);
+
+            if (qty < 1) return alert("Please enter amount!");
+            if (qty > item.stock) return alert("Not enough stock!");
+
+            item.stock -= qty;
+            document.getElementById(`stock-${itemId}`).textContent = item.stock;
+
+            const existing = cart.find(i => i.id === itemId);
+            if (existing) existing.quantity += qty;
+            else cart.push({ ...item, quantity: qty });
+
+            qtyInput.value = 0; // Reset input after adding
+            updateCartDisplay();
+            showToast(`${qty} ${item.name} added!`);
+        }
+
+        function updateCartDisplay() {
+       const list = document.getElementById("cart-items");
+       const count = document.getElementById("cart-count");
+      const total = document.getElementById("total-cost");
+      const btn = document.getElementById("checkout-btn");
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color: #a2a2a2; padding: 40px 0;">Empty box...</p>`;
+      } else {
+        // We added the 'remove-item' button here
+        list.innerHTML = cart.map((i, index) => `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <b>${i.name}</b><br>
+                    <small>Qty: ${i.quantity}</small>
+                    <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                </div>
+                <p style="font-weight:700; color:var(--primary)">₱${(i.price * i.quantity).toFixed(2)}</p>
+            </div>
+        `).join('');
+      }
+
+    const totalQty = cart.reduce((acc, i) => acc + i.quantity, 0);
+    const totalPrice = cart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+    count.textContent = totalQty;
+    total.textContent = totalPrice.toLocaleString(undefined, {minimumFractionDigits: 2});
+    btn.disabled = cart.length === 0;
+ }
+
+ function removeFromCart(index) {
+    const item = cart[index];
+    
+    // 1. Find the item in the original menuItems to return the stock
+    // We check both donuts and teas
+    const originalItem = menuItems.donuts.find(i => i.id === item.id) || 
+                         menuItems.teas.find(i => i.id === item.id);
+    
+    if (originalItem) {
+        originalItem.stock += item.stock_temp_storage || item.quantity;
+        // Update the stock number displayed on the menu card
+        const stockLabel = document.getElementById(`stock-${item.id}`);
+        if (stockLabel) stockLabel.textContent = originalItem.stock;
+    }
+
+    // 2. Remove the item from the cart array
+    cart.splice(index, 1);
+    
+    // 3. Refresh the display
+    updateCartDisplay();
+    showToast("Item removed from box");
+} 
+
+        document.getElementById("checkout-btn").addEventListener("click", () => {
+            const type = document.querySelector('input[name="orderType"]:checked').value;
+            alert(`THANK YOU FOR ORDERING🎉 Order Confirmed!/nMethod: ${type}/nTotal: ₱${document.getElementById("total-cost").textContent}`);
+            
+            // 1. Clear Cart Data
+            cart = [];
+            
+            // 2. Reset ALL qty inputs on the page to 0
+            document.querySelectorAll('.qty-input').forEach(input => input.value = 0);
+            
+            // 3. Refresh UI
+            updateCartDisplay();
+        });
+
+        loadItems();
+    </script>
+</body>
+</html>
